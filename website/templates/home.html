@@ -1,0 +1,736 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulsecrafts WorkSuite - All-in-One Workspace</title>
+    <style>
+        /* Basic Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Banner Styles */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #ff6b6b;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: #666;
+        }
+
+        .close-btn:hover {
+            color: #333;
+        }
+
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #5a67d8;
+        }
+
+        .success-message {
+            display: none;
+            background: #d4edda;
+            color: #155724;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            text-align: center;
+            border: 1px solid #c3e6cb;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox-group input {
+            width: auto;
+            margin-top: 5px;
+        }
+
+        .checkbox-group label {
+            font-weight: normal;
+            text-align: left;
+        }
+
+        /* Rest of your existing styles... */
+        .about {
+            padding: 80px 0;
+            text-align: center;
+            background: #f8f9fa;
+        }
+        
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        
+        .about p {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        /* Features Grid */
+        .features {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .section-title p {
+            font-size: 1.1rem;
+            color: #666;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        /* Integrations Section */
+        .integrations {
+            padding: 80px 0;
+            background: #f8f9fa;
+            text-align: center;
+        }
+        
+        .integration-logos {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .logo-item {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            color: #555;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Use Cases Section */
+        .use-cases {
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .use-cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .use-case-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .use-case-icon {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+        
+        /* Pricing CTA */
+        .pricing-cta {
+            padding: 80px 0;
+            background: #667eea;
+            color: white;
+            text-align: center;
+        }
+        
+        .pricing-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .pricing-cta .btn {
+            background: white;
+            color: #667eea;
+            font-size: 1.1rem;
+            padding: 15px 40px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #555;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Demo Modal -->
+
+    <div id="demoModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('demoModal')">&times;</button>
+            <h2 class="form-title">Book a Demo</h2>
+            
+            <div id="demoSuccess" class="success-message">
+                ✅ Thank you! We'll contact you within 24 hours to schedule your demo.
+            </div>
+            
+            <form method="post" action="" id="demoForm">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="demoName">Full Name *</label>
+                    <input type="text" id="demoName" name="name" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="demoEmail">Work Email *</label>
+                    <input type="email" id="demoEmail" name="email" required placeholder="Enter your work email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="demoCompany">Company *</label>
+                    <input type="text" id="demoCompany" name="company" required placeholder="Enter your company name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="demoPhone">Phone Number</label>
+                    <input type="tel" id="demoPhone" name="phone" placeholder="Enter your phone number">
+                </div>
+                
+                <div class="form-group">
+                    <label for="demoTeamSize">Team Size *</label>
+                    <select id="demoTeamSize" name="team_size" required>
+                        <option value="">Select team size</option>
+                        <option value="1-10">1-10 people</option>
+                        <option value="11-50">11-50 people</option>
+                        <option value="51-200">51-200 people</option>
+                        <option value="201+">201+ people</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="demoMessage">What would you like to see in the demo?</label>
+                    <textarea id="demoMessage" name="message" rows="4" placeholder="Tell us about your specific needs..."></textarea>
+                </div>
+                
+                <button type="submit" class="submit-btn">Schedule Demo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Free Trial Modal -->
+    <div id="trialModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('trialModal')">&times;</button>
+            <h2 class="form-title">Start Your Free Trial</h2>
+            
+            <div id="trialSuccess" class="success-message">
+                🎉 Welcome to Pulsecrafts WorkSuite! Your 14-day free trial has started. Check your email for activation instructions.
+            </div>
+            
+            <form id="trialForm">
+                <div class="form-group">
+                    <label for="trialName">Full Name *</label>
+                    <input type="text" id="trialName" name="name" required placeholder="Enter your full name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="trialEmail">Work Email *</label>
+                    <input type="email" id="trialEmail" name="email" required placeholder="Enter your work email">
+                </div>
+                
+                <div class="form-group">
+                    <label for="trialCompany">Company Name *</label>
+                    <input type="text" id="trialCompany" name="company" required placeholder="Enter your company name">
+                </div>
+                
+                <div class="form-group">
+                    <label for="trialPassword">Create Password *</label>
+                    <input type="password" id="trialPassword" name="password" required minlength="8" placeholder="Create a strong password (min. 8 characters)">
+                </div>
+                
+                <div class="form-group">
+                    <label for="trialPlan">Choose Plan</label>
+                    <select id="trialPlan" name="plan">
+                        <option value="starter">Starter (14-day trial)</option>
+                        <option value="professional">Professional (7-day trial)</option>
+                        <option value="business">Business (7-day trial)</option>
+                    </select>
+                </div>
+                
+                <div class="checkbox-group">
+                    <input type="checkbox" id="terms" name="terms" required>
+                    <label for="terms">I agree to the Terms of Service and Privacy Policy *</label>
+                </div>
+                
+                <button type="submit" class="submit-btn">Start Free Trial</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Banner Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Work. Collaborate. Sell. All in One Workspace.</h1>
+            <p>The complete cloud platform for teams to manage projects, collaborate in real-time, and grow your business from one unified workspace.</p>
+            <div class="buttons">
+                <button class="btn btn-primary" onclick="openModal('demoModal')">Book Demo</button>
+                <button class="btn btn-secondary" onclick="openModal('trialModal')">Start Free Trial</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- About WorkSuite Section -->
+    <section class="about">
+        <div class="container">
+            <h2>One Platform, Infinite Possibilities</h2>
+            <p>Pulsecrafts WorkSuite brings all your team's tools and workflows together in one unified cloud workspace. No more switching between apps - everything you need is here.</p>
+        </div>
+    </section>
+
+    <!-- Key Features Grid Section -->
+    <section class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Powerful Features</h2>
+                <p>Everything your team needs to work efficiently and grow your business</p>
+            </div>
+            <div class="features-grid">
+                <!-- Feature 1 -->
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Team Collaboration</h3>
+                    <p>Real-time chat, shared documents, and cloud file storage for seamless teamwork</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Project Management</h3>
+                    <p>Task boards, deadlines, and progress tracking to keep projects on schedule</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>CRM & Sales</h3>
+                    <p>Lead capture, follow-ups, sales pipelines, and automated reminders</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card">
+                    <div class="feature-icon">🛒</div>
+                    <h3>E-commerce</h3>
+                    <p>Product catalog, inventory sync with Shopify, and order management</p>
+                </div>
+                
+                <!-- Feature 5 -->
+                <div class="feature-card">
+                    <div class="feature-icon">👨‍💼</div>
+                    <h3>HR Tools</h3>
+                    <p>Attendance tracking, leave management, and payroll summaries</p>
+                </div>
+                
+                <!-- Feature 6 -->
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Analytics</h3>
+                    <p>Custom dashboards and downloadable reports for data-driven decisions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section class="integrations">
+        <div class="container">
+            <div class="section-title">
+                <h2>Seamless Integrations</h2>
+                <p>Works perfectly with your favorite tools and services</p>
+            </div>
+            <div class="integration-logos">
+                <div class="logo-item">Google Workspace</div>
+                <div class="logo-item">Shopify</div>
+                <div class="logo-item">WhatsApp API</div>
+                <div class="logo-item">Payment Gateways</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="use-cases">
+        <div class="container">
+            <div class="section-title">
+                <h2>Perfect for Your Business</h2>
+                <p>Trusted by teams across various industries</p>
+            </div>
+            <div class="use-cases-grid">
+                <div class="use-case-card">
+                    <div class="use-case-icon">🏢</div>
+                    <h3>SMB</h3>
+                    <p>Small and medium businesses</p>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">💼</div>
+                    <h3>Agencies</h3>
+                    <p>Creative and marketing agencies</p>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">🛍️</div>
+                    <h3>E-commerce</h3>
+                    <p>Online stores and retailers</p>
+                </div>
+                <div class="use-case-card">
+                    <div class="use-case-icon">🏠</div>
+                    <h3>Remote Teams</h3>
+                    <p>Distributed and remote teams</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Call-to-Action Section -->
+    <section class="pricing-cta">
+        <div class="container">
+            <h2>Ready to Get Started?</h2>
+            <p>Choose the plan that works best for your team and start collaborating today</p>
+            <button class="btn" onclick="openModal('trialModal')">View Pricing Plans</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <h3>Pulsecrafts WorkSuite</h3>
+                    <p>All-in-one cloud workspace for modern teams.</p>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <p>Email: support@pulsecrafts.com</p>
+                    <p>Phone: +1 (555) 123-4567</p>
+                </div>
+                <div>
+                    <h3>Office</h3>
+                    <p>123 Business Ave, Suite 100<br>San Francisco, CA 94107</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Pulsecrafts WorkSuite. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+    // Modal Functions
+    function openModal(modalId) {
+        document.getElementById(modalId).style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal(modalId) {
+        document.getElementById(modalId).style.display = 'none';
+        document.body.style.overflow = 'auto';
+        // Reset form when closing
+        const form = document.querySelector(`#${modalId} form`);
+        if (form) form.reset();
+        const successMsg = document.querySelector(`#${modalId} .success-message`);
+        if (successMsg) successMsg.style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            closeModal(event.target.id);
+        }
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeModal('demoModal');
+            closeModal('trialModal');
+        }
+    });
+
+    // ✅ UPDATED DEMO FORM SUBMISSION (now sends data to Django)
+    document.getElementById('demoForm').addEventListener('submit', async function(event) {
+        event.preventDefault();
+
+        const form = this;
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch("", { // same URL as page
+                method: "POST",
+                headers: {
+                    "X-CSRFToken": formData.get("csrfmiddlewaretoken"),
+                },
+                body: formData,
+            });
+
+            if (response.ok) {
+                document.getElementById("demoSuccess").style.display = "block";
+
+                // Reset form & close after a short delay
+                setTimeout(() => {
+                    form.reset();
+                    document.getElementById("demoSuccess").style.display = "none";
+                    closeModal("demoModal");
+                }, 3000);
+            } else {
+                alert("❌ Something went wrong while saving your demo request.");
+            }
+        } catch (error) {
+            console.error("Error submitting form:", error);
+            alert("⚠️ Network error — please try again later.");
+        }
+    });
+
+    // Trial Form submission (unchanged — only client-side success)
+    document.getElementById('trialForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+        const formData = new FormData(this);
+        const data = {
+            name: formData.get('name'),
+            email: formData.get('email'),
+            company: formData.get('company'),
+            password: formData.get('password'),
+            plan: formData.get('plan')
+        };
+        console.log('Trial Signup Data:', data);
+        document.getElementById('trialSuccess').style.display = 'block';
+        setTimeout(function() {
+            document.getElementById('trialForm').reset();
+            document.getElementById('trialSuccess').style.display = 'none';
+            closeModal('trialModal');
+        }, 3000);
+    });
+
+    // Button logic remains same
+    document.querySelectorAll('.btn-primary').forEach(button => {
+        if (button.textContent.includes('Demo')) {
+            button.onclick = function() { openModal('demoModal'); };
+        }
+    });
+    document.querySelectorAll('.btn-secondary').forEach(button => {
+        if (button.textContent.includes('Trial')) {
+            button.onclick = function() { openModal('trialModal'); };
+        }
+    });
+</script>
+
+</body>
+</html>
